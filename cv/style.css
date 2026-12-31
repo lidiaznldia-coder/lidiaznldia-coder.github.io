@@ -1,3 +1,12 @@
+:root {
+    --burgundy: #682536;
+    --rose: #a34a5e;
+    --gold: #d8b68a;
+    --cream: #fff4e4;
+    --paper: #fffbf5;
+    --text: #49332f;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -5,123 +14,245 @@
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background: #e8edf5;
-    color: #333;
-    padding: 30px;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #e8d9ce;
+    color: var(--text);
+    padding: 30px 15px;
+    line-height: 1.7;
 }
+
+/* Kertas utama CV */
 
 .cv {
-    max-width: 1000px;
+    max-width: 900px;
     margin: auto;
-    display: flex;
-    background: white;
-    border-radius: 15px;
+    background: var(--paper);
+    border: 2px solid var(--gold);
+    border-radius: 12px;
     overflow: hidden;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+    box-shadow: 0 12px 35px rgba(72, 35, 30, 0.2);
 }
 
-.sidebar {
-    width: 32%;
-    background: #173b65;
-    color: white;
-    padding: 30px 20px;
-}
+/* Header vintage */
 
-.foto {
+.hero {
+    position: relative;
     text-align: center;
-    margin-bottom: 25px;
+    padding: 40px 20px;
+    color: var(--cream);
+    background:
+        radial-gradient(circle at top left,
+            #a34a5e, transparent 40%),
+        linear-gradient(135deg, #682536, #421624);
+    border-bottom: 5px solid var(--gold);
 }
 
-.foto img {
+/* Bingkai emas di dalam header */
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 1px solid var(--gold);
+    border-radius: 8px;
+    pointer-events: none;
+}
+
+.label {
+    font-size: 13px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+/* Foto oval */
+
+.bingkai-foto {
     width: 150px;
-    height: 150px;
+    height: 185px;
+    margin: 0 auto 18px;
+    padding: 6px;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px rgba(216, 182, 138, 0.2);
+    overflow: hidden;
+}
+
+.bingkai-foto img {
+    width: 100%;
+    height: 100%;
     object-fit: cover;
     border-radius: 50%;
-    border: 5px solid white;
-}
-
-.sidebar h2 {
-    font-size: 21px;
-    border-bottom: 2px solid #80bfff;
-    padding-bottom: 8px;
-    margin-top: 25px;
-    margin-bottom: 12px;
-}
-
-.sidebar p {
-    font-size: 14px;
-    line-height: 1.7;
-    overflow-wrap: anywhere;
-}
-
-.content {
-    width: 68%;
-    padding: 35px;
-}
-
-header {
-    border-bottom: 4px solid #2874a6;
-    padding-bottom: 20px;
-    margin-bottom: 25px;
 }
 
 h1 {
-    font-size: 36px;
-    color: #173b65;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(30px, 5vw, 48px);
+    line-height: 1.2;
+    font-weight: normal;
 }
 
 .subtitle {
-    color: #2874a6;
-    font-size: 18px;
+    color: var(--gold);
+    font-size: 17px;
+    letter-spacing: 2px;
     margin-top: 8px;
+}
+
+.ornamen {
+    color: var(--gold);
+    font-size: 20px;
+    margin-top: 12px;
+}
+
+/* Isi CV */
+
+.isi {
+    padding: 32px;
 }
 
 section {
     margin-bottom: 25px;
 }
 
-section h2 {
-    color: #173b65;
-    border-bottom: 2px solid #a9cce3;
-    padding-bottom: 8px;
+h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--burgundy);
+    font-size: 24px;
+    border-bottom: 1px solid var(--gold);
+    padding-bottom: 6px;
     margin-bottom: 12px;
 }
 
+h2::before {
+    content: "✦ ";
+    color: var(--rose);
+    font-size: 16px;
+}
+
+.profil {
+    background: var(--cream);
+    border-left: 4px solid var(--rose);
+    padding: 18px;
+    border-radius: 0 12px 12px 0;
+}
+
+/* Kartu dua kolom */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.kartu {
+    background: #f8e9d9;
+    border: 1px solid var(--gold);
+    border-radius: 12px;
+    padding: 18px;
+    margin: 0;
+}
+
+.kartu p {
+    margin-bottom: 8px;
+}
+
+a {
+    color: var(--burgundy);
+    overflow-wrap: anywhere;
+}
+
+/* Daftar */
+
 ul {
-    padding-left: 22px;
+    padding-left: 20px;
 }
 
 li {
-    margin-bottom: 8px;
-    line-height: 1.6;
+    margin-bottom: 6px;
 }
 
-p {
-    line-height: 1.7;
+li::marker {
+    color: var(--rose);
 }
 
-@media (max-width: 700px) {
+/* Timeline pendidikan */
+
+.timeline {
+    border-left: 2px solid var(--gold);
+    margin-left: 8px;
+    padding-left: 22px;
+}
+
+.sekolah {
+    position: relative;
+    background: var(--cream);
+    border-radius: 8px;
+    padding: 10px 15px;
+    margin-bottom: 12px;
+}
+
+.sekolah::before {
+    content: "";
+    position: absolute;
+    left: -30px;
+    top: 16px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--burgundy);
+    border: 2px solid var(--gold);
+}
+
+/* Prestasi */
+
+.prestasi {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--cream);
+    border-left: 4px solid var(--gold);
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+}
+
+.prestasi span {
+    font-size: 22px;
+}
+
+footer {
+    text-align: center;
+    background: var(--burgundy);
+    color: var(--gold);
+    font-size: 26px;
+    padding: 8px;
+    border-top: 3px solid var(--gold);
+}
+
+/* Tampilan HP */
+
+@media (max-width: 600px) {
     body {
-        padding: 10px;
+        padding: 8px;
     }
 
-    .cv {
-        flex-direction: column;
+    .isi {
+        padding: 18px;
     }
 
-    .sidebar, .content {
-        width: 100%;
+    .grid {
+        grid-template-columns: 1fr;
     }
 
-    .content {
-        padding: 20px;
-    }
-
-    h1 {
-        font-size: 28px;
+    .label {
+        letter-spacing: 2px;
     }
 }
+
+/* Tampilan saat dicetak */
 
 @media print {
     body {
@@ -131,5 +262,12 @@ p {
 
     .cv {
         box-shadow: none;
+        max-width: none;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    section {
+        break-inside: avoid;
     }
 }
